@@ -1,0 +1,141 @@
+/* AstryX base styles — required setup (see README § AstryX). */
+@import "@astryxdesign/core/reset.css";
+@import "@astryxdesign/core/astryx.css";
+
+/*
+ * Small page-specific stylesheet. AstryX components handle layout and
+ * spacing; these classes cover only what AstryX has no equivalent for
+ * (link rows, monogram tiles, QR images, scroll reveal). All colors,
+ * spacing and radii come from AstryX theme tokens — no hardcoded palette.
+ */
+
+body {
+  background: var(--color-background-body);
+  color: var(--color-text-primary);
+  font-family: var(--font-family-body);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: var(--radius-element);
+}
+
+/* Centered single-column page shell (mobile-first, max 640px). */
+.page-shell {
+  margin-inline: auto;
+  padding-block-end: var(--spacing-10, 2.5rem);
+  padding-inline: var(--spacing-4, 1rem);
+}
+
+/* Monogram tile — a neutral initial, NOT an official brand logo. */
+.brand-mark {
+  align-items: center;
+  background: var(--color-background-muted);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-element);
+  color: var(--color-text-primary);
+  display: inline-flex;
+  flex: none;
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  height: 2.5rem;
+  justify-content: center;
+  width: 2.5rem;
+}
+
+/* Full-width link row (used inside AstryX Link for URL platforms). */
+.social-row {
+  align-items: center;
+  background: var(--color-background-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-element);
+  display: flex;
+  gap: var(--spacing-3, 0.75rem);
+  padding: var(--spacing-3, 0.75rem);
+  transition: background-color 150ms ease, border-color 150ms ease;
+  width: 100%;
+}
+
+a:hover .social-row,
+a:focus-visible .social-row {
+  background: var(--color-background-muted);
+  border-color: var(--color-border-emphasized);
+}
+
+.row-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.row-title {
+  color: var(--color-text-primary);
+  font-weight: var(--font-weight-semibold);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.row-sub {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Blue verified check next to the display name. */
+.verified-badge {
+  align-items: center;
+  color: var(--color-icon-blue);
+  cursor: help;
+  display: inline-flex;
+  flex: none;
+}
+
+/* Large QR image in the dialog — white backing so it stays scannable. */
+.qr-image {
+  background: white;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-element);
+  display: block;
+  height: auto;
+  max-width: 100%;
+}
+
+/* Placeholder shown when no QR image has been configured yet. */
+.qr-placeholder {
+  align-items: center;
+  border: 1px dashed var(--color-border-emphasized);
+  border-radius: var(--radius-element);
+  color: var(--color-text-secondary);
+  display: flex;
+  height: 17.5rem;
+  justify-content: center;
+  width: 17.5rem;
+}
+
+/* Restrained scroll-in reveal. */
+.reveal {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 400ms ease, transform 400ms ease;
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .social-row {
+    transition: none;
+  }
+}
