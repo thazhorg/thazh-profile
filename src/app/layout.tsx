@@ -3,10 +3,7 @@ import ThemeProvider from "@/components/ThemeProvider";
 import { profile } from "@/data/profile";
 import "./globals.css";
 
-/**
- * TODO: replace the placeholder domain with the real deployed domain.
- * metadataBase must be absolute for Open Graph images to resolve.
- */
+/** Deployed domain — metadataBase must be absolute for Open Graph images to resolve. */
 const SITE_URL = "https://thazh.site";
 
 export const metadata: Metadata = {
@@ -22,9 +19,9 @@ export const metadata: Metadata = {
       "Trang cá nhân của Thazh — tổng hợp mạng xã hội, liên kết và thông tin liên hệ.",
     images: [
       {
-        url: "/avatar.png",
-        width: 512,
-        height: 512,
+        url: profile.avatarSrc,
+        width: 474,
+        height: 474,
         alt: profile.avatarAlt,
       },
     ],
@@ -34,7 +31,7 @@ export const metadata: Metadata = {
     title: `${profile.displayName} · Trang cá nhân`,
     description:
       "Trang cá nhân của Thazh — tổng hợp mạng xã hội, liên kết và thông tin liên hệ.",
-    images: ["/avatar.png"],
+    images: [profile.avatarSrc],
   },
   icons: {
     icon: [{ url: "/icon.svg", type: "image/svg+xml" }],

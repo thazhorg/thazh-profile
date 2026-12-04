@@ -18,7 +18,7 @@ import { profile } from "@/data/profile";
  */
 export default function HomePage() {
   return (
-    <VStack as="main" gap={5} maxWidth={640} className="page-shell">
+    <VStack as="main" gap={6} maxWidth={680} className="page-shell">
       <ProfileHeader />
       <Divider />
       <Reveal>
@@ -37,7 +37,8 @@ export default function HomePage() {
         <ProductsSection />
       </Reveal>
       <Text type="supporting" color="secondary" justify="center">
-        © 2026 {profile.displayName} · Thazh.site
+        © 2026 {profile.displayName} · Trang cá nhân độc lập — không phụ thuộc
+        nền tảng Link-in-bio.
       </Text>
     </VStack>
   );

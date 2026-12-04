@@ -4,11 +4,12 @@
  * Edit THIS file to update the profile. No component hardcodes personal
  * data; every section reads from here.
  *
- * TODO (before publishing): replace every placeholder marked TODO below
- * with real values — display name, username, bio, avatar, social URLs,
- * QR images (public/qr/*) and email addresses. Placeholders use the
- * reserved `example.com` domain and `your-username` handles on purpose,
- * so they are never mistaken for real accounts.
+ * Real data taken from the GitHub repo thazhorg/thazh-profile (branch
+ * main, head 373fba88e0663cc9f7143a80ac5a6d27667be8be, "first commit"),
+ * merged 2026-12-04 into the polished local UI. Avatar and QR images are
+ * the newer remote URLs supplied by the user on 2026-12-04 (see
+ * `profile.avatarSrc` and the QR entries); only the WeChat QR URL failed
+ * verification (see its comment).
  */
 
 export const BIO_MAX_LENGTH = 200;
@@ -20,7 +21,7 @@ export const BIO_MAX_LENGTH = 200;
 export interface Profile {
   /** Display name shown as the main heading. */
   displayName: string;
-  /** Username shown under the display name. TODO: replace with the real handle. */
+  /** Username shown under the display name. */
   username: string;
   /**
    * Site-configured verification. The blue badge ONLY means this profile
@@ -30,17 +31,21 @@ export interface Profile {
   verified: boolean;
   /** Short introduction, max 200 characters (enforced by getDisplayBio). */
   bio: string;
-  /** Square (1:1) avatar image in `public/`. Shown circular. */
+  /**
+   * Square (1:1) avatar image, shown circular. Remote URL supplied
+   * by the user (474×474, verified HTTP 200 on 2026-12-04). The local
+   * `public/avatar.png` remains as the Avatar `fallbackSrc` if it fails.
+   */
   avatarSrc: string;
   avatarAlt: string;
 }
 
 export const profile: Profile = {
   displayName: "Hoang Thanh",
-  username: "@thazh", // TODO: replace with the real username
+  username: "@thazh",
   verified: true,
   bio: "Xin chào, mình là Thazh. Đây là trang tổng hợp các liên kết, mạng xã hội và cách liên hệ với mình.",
-  avatarSrc: "/avatar.png", // TODO: replace public/avatar.png with a real 1:1 photo
+  avatarSrc: "http://cdn.thazh.site/pr5/avatar-public/avatar.png", // real avatar supplied by the user (remote, 1:1)
   avatarAlt: "Avatar của Thazh Đẹp Trai 🤡",
 };
 
@@ -61,14 +66,15 @@ export interface SocialLink {
   platform: string;
   /** "url" opens the link in a new tab; "qr" opens a QR dialog. */
   type: SocialLinkType;
-  /** Destination URL for type "url". Use a real URL; placeholders below are TODO. */
+  /** Destination URL for type "url". */
   url?: string;
   /**
-   * Path to an uploaded QR image in `public/qr/` for type "qr".
+   * QR image for type "qr": a remote URL supplied by the user, or a path
+   * to an uploaded image in `public/qr/` (e.g. `/qr/wechat.png`).
    * `null` = no QR image configured yet — the UI shows an
    * "add your QR image" placeholder and NEVER fabricates a QR code
-   * from a URL. To add one: drop the image into `public/qr/`
-   * (e.g. `public/qr/wechat.png`) and set this field to that path.
+   * from a URL. The UI also handles a configured image that fails to
+   * load (e.g. the WeChat URL below) with a clear error state.
    */
   qrImage?: string | null;
   /** Account handle / ID shown under the platform name (and under the QR). */
@@ -78,23 +84,28 @@ export interface SocialLink {
 }
 
 export const socialLinks: SocialLink[] = [
-  // --- URL platforms (9) -------------------------------------------
-  { platform: "Facebook", type: "url", url: "https://facebook.com/imthazh", accountName: "imthazh", visible: true }, // TODO: real URL
-  { platform: "Messenger", type: "url", url: "https://m.me/imthazh", accountName: "imthazh", visible: true }, // TODO: real URL
-  { platform: "Instagram", type: "url", url: "https://instagram.com/imthazh", accountName: "@imthazh", visible: true }, // TODO: real URL
-  { platform: "Threads", type: "url", url: "https://threads.net/@imthazh", accountName: "@imthazh", visible: true }, // TODO: real URL
-  { platform: "TikTok", type: "url", url: "https://tiktok.com/@tha.zh", accountName: "@tha.zh", visible: true }, // TODO: real URL
-  { platform: "Telegram", type: "url", url: "https://t.me/h0angth4nh", accountName: "@h0angth4nh", visible: true }, // TODO: real URL
-  { platform: "Locket Widget", type: "url", url: "https://locket.cam/t4hh.2", accountName: "t4hh.2", visible: true }, // TODO: real URL
-  { platform: "VK", type: "url", url: "https://vk.com/thazh", accountName: "thazh", visible: true }, // TODO: real URL
-  { platform: "X (Twitter)", type: "url", url: "https://x.com/hgthazh", accountName: "@hgthazh", visible: true }, // TODO: real URL
+  // --- URL platforms (9) — real data from thazhorg/thazh-profile ---
+  { platform: "Facebook", type: "url", url: "https://facebook.com/imthazh", accountName: "imthazh", visible: true },
+  { platform: "Messenger", type: "url", url: "https://m.me/imthazh", accountName: "imthazh", visible: true },
+  { platform: "Instagram", type: "url", url: "https://instagram.com/imthazh", accountName: "@imthazh", visible: true },
+  { platform: "Threads", type: "url", url: "https://threads.net/@imthazh", accountName: "@imthazh", visible: true },
+  { platform: "TikTok", type: "url", url: "https://tiktok.com/@tha.zh", accountName: "@tha.zh", visible: true },
+  { platform: "Telegram", type: "url", url: "https://t.me/h0angth4nh", accountName: "@h0angth4nh", visible: true },
+  { platform: "Locket Widget", type: "url", url: "https://locket.cam/t4hh.2", accountName: "t4hh.2", visible: true },
+  { platform: "VK", type: "url", url: "https://vk.com/thazh", accountName: "thazh", visible: true },
+  { platform: "X (Twitter)", type: "url", url: "https://x.com/hgthazh", accountName: "@hgthazh", visible: true },
   // --- QR-code platforms (4) ---------------------------------------
-  // No QR image is generated from a URL. Upload your own account QR
-  // image to public/qr/<platform>.png and set qrImage to that path.
-  { platform: "WeChat", type: "qr", qrImage: null, accountName: "hoangthazh", visible: true }, // TODO: add public/qr/wechat.png
-  { platform: "Douyin", type: "qr", qrImage: null, accountName: "thazh", visible: true }, // TODO: add public/qr/douyin.png
-  { platform: "Xiaohongshu (RED)", type: "qr", qrImage: null, accountName: "thazh", visible: true }, // TODO: add public/qr/xiaohongshu.png
-  { platform: "Weibo", type: "qr", qrImage: null, accountName: "hgthazh", visible: true }, // TODO: add public/qr/weibo.png
+  // Real QR poster images supplied by the user (remote URLs). They are
+  // portrait posters, not square QR codes alone — the UI displays them
+  // with object-fit: contain on a white card so the whole image is
+  // visible. Account names are the real ones from thazhorg/thazh-profile.
+  // WeChat: this URL returned 403 (via a 302 to InfinityFree's error
+  // page) when verified on 2026-12-04, so it is expected to fail in the
+  // browser — the UI shows a graceful error state instead of breaking.
+  { platform: "WeChat", type: "qr", qrImage: "http://cdn.thazh.site/pr5/qrcode/pub/wechat.png", accountName: "hoangthazh", visible: true },
+  { platform: "Douyin", type: "qr", qrImage: "http://cdn.thazh.site/pr5/qrcode/douyin.png", accountName: "thazh", visible: true },
+  { platform: "Xiaohongshu (RED)", type: "qr", qrImage: "http://cdn.thazh.site/pr5/qrcode/xiaohongshu.png", accountName: "thazh", visible: true },
+  { platform: "Weibo", type: "qr", qrImage: "http://cdn.thazh.site/pr5/qrcode/weibo.png", accountName: "hgthazh", visible: true },
 ];
 
 /* ------------------------------------------------------------------ */
@@ -111,9 +122,9 @@ export interface OtherLink {
 }
 
 export const otherLinks: OtherLink[] = [
-//  { title: "Portfolio cá nhân", url: "https://example.com", description: "Trang portfolio chính thức của mình.", iconLabel: "P", visible: true }, // TODO: real URL
-  { title: "Blog cá nhân", url: "https://thazh.site/blog", description: "Bài viết và ghi chú cá nhân.", iconLabel: "B", visible: true }, // TODO: real URL
-//  { title: "Dự án của mình", url: "https://thazh.site/projects", description: "Các dự án mình đang phát triển.", iconLabel: "Pj", visible: true }, // TODO: real URL
+  // Only one active entry, per thazhorg/thazh-profile — Portfolio and
+  // "Dự án của mình" are commented out in the repo; do not add them back.
+  { title: "Blog cá nhân", url: "https://thazh.site/blog", description: "Bài viết và ghi chú cá nhân.", iconLabel: "B", visible: true },
 ];
 
 /* ------------------------------------------------------------------ */
@@ -126,9 +137,9 @@ export interface ContactEmail {
 }
 
 export const contactEmails: ContactEmail[] = [
-  { label: "Email cá nhân", email: "hgtienthanh@gmail.com" }, // TODO: real address
-  { label: "Email công việc", email: "me@thazh.site" }, // TODO: real address
-  { label: "Email khác", email: "hoangthanh@thazh.site" }, // TODO: real address
+  { label: "Email cá nhân", email: "hgtienthanh@gmail.com" },
+  { label: "Email công việc", email: "me@thazh.site" },
+  { label: "Email khác", email: "hoangthanh@thazh.site" },
 ];
 
 /* ------------------------------------------------------------------ */

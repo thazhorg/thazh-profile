@@ -35,7 +35,18 @@ export default function ContactSection() {
 
   return (
     <VStack gap={3}>
-      <Heading level={2}>Liên hệ</Heading>
+      <VStack gap={0}>
+        <Text type="label" color="secondary" className="section-kicker">
+          Liên hệ trực tiếp
+        </Text>
+        <Heading level={2} className="section-head">
+          Liên hệ
+        </Heading>
+        <Text color="secondary">
+          Nhấn vào email để mở ứng dụng thư, hoặc sao chép nhanh bằng nút
+          bên phải.
+        </Text>
+      </VStack>
       <VStack gap={2}>
         {contactEmails.map((contact) => {
           const copied = copiedEmail === contact.email;

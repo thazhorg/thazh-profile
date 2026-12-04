@@ -28,6 +28,30 @@ body {
   padding-inline: var(--spacing-4, 1rem);
 }
 
+/* Hero profile card — a clean surface that lifts the profile above the
+   link lists. The avatar ring is a surface-colored border plus a soft
+   shadow, so the photo reads clearly on light and dark themes. */
+.hero-card {
+  padding-block-start: var(--spacing-6, 1.5rem);
+}
+
+.avatar-ring {
+  border: 3px solid var(--color-background-surface);
+  border-radius: 50%;
+  box-shadow: var(--shadow-md, 0 8px 24px rgba(0, 0, 0, 0.14));
+}
+
+/* Small uppercase eyebrow above each section heading. */
+.section-kicker {
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Section headings sit tighter to their kicker and supporting text. */
+.section-head {
+  margin-block-end: var(--spacing-1, 0.25rem);
+}
+
 /* Monogram tile — a neutral initial, NOT an official brand logo. */
 .brand-mark {
   align-items: center;
@@ -39,9 +63,19 @@ body {
   flex: none;
   font-size: var(--font-size-lg);
   font-weight: var(--font-weight-semibold);
-  height: 2.5rem;
+  height: 2.75rem;
   justify-content: center;
-  width: 2.5rem;
+  width: 2.75rem;
+}
+
+/* Right-side affordance on a row: a muted icon that signals what the
+   row does (opens a link vs. opens a QR dialog). */
+.row-affix {
+  align-items: center;
+  color: var(--color-text-secondary);
+  display: inline-flex;
+  flex: none;
+  margin-inline-start: auto;
 }
 
 /* Full-width link row (used inside AstryX Link for URL platforms). */
@@ -53,14 +87,34 @@ body {
   display: flex;
   gap: var(--spacing-3, 0.75rem);
   padding: var(--spacing-3, 0.75rem);
-  transition: background-color 150ms ease, border-color 150ms ease;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    box-shadow 150ms ease,
+    transform 150ms ease;
   width: 100%;
 }
 
 a:hover .social-row,
-a:focus-visible .social-row {
+a:focus-visible .social-row,
+button:hover .social-row,
+button:focus-visible .social-row {
   background: var(--color-background-muted);
   border-color: var(--color-border-emphasized);
+  box-shadow: var(--shadow-sm, 0 2px 8px rgba(0, 0, 0, 0.08));
+  transform: translateY(-1px);
+}
+
+/* QR rows are real <button> elements; strip the native button chrome
+   so the row looks identical to the link rows. */
+.qr-row-button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font: inherit;
+  padding: 0;
+  text-align: start;
+  width: 100%;
 }
 
 .row-text {
@@ -94,14 +148,64 @@ a:focus-visible .social-row {
   flex: none;
 }
 
-/* Large QR image in the dialog — white backing so it stays scannable. */
+/* Small QR preview thumbnail in a QR row. The QR images are portrait
+   posters, so the thumbnail is a white card with the image fitted
+   inside (contain) — the whole poster stays visible. */
+.qr-thumb {
+  align-items: center;
+  background: white;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-element);
+  display: inline-flex;
+  flex: none;
+  height: 2.75rem;
+  justify-content: center;
+  overflow: hidden;
+  width: 2.75rem;
+}
+
+.qr-thumb-img {
+  display: block;
+  height: 100%;
+  object-fit: contain;
+  width: 100%;
+}
+
+.qr-thumb-fallback {
+  align-items: center;
+  color: var(--color-text-secondary);
+  display: inline-flex;
+  justify-content: center;
+}
+
+/* Large QR image in the dialog — white backing so it stays scannable,
+   fitted (contain) so a portrait poster is shown in full. */
 .qr-image {
   background: white;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-element);
   display: block;
   height: auto;
+  max-height: 26rem;
   max-width: 100%;
+  object-fit: contain;
+  width: 100%;
+}
+
+/* Error state when a configured QR image cannot be loaded. */
+.qr-error {
+  align-items: center;
+  border: 1px dashed var(--color-border-emphasized);
+  border-radius: var(--radius-element);
+  color: var(--color-text-secondary);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2, 0.5rem);
+  min-height: 12rem;
+  justify-content: center;
+  padding: var(--spacing-4, 1rem);
+  text-align: center;
+  width: 100%;
 }
 
 /* Placeholder shown when no QR image has been configured yet. */
@@ -136,6 +240,10 @@ a:focus-visible .social-row {
   }
 
   .social-row {
+    transition: none;
+  }
+
+  .qr-row-button {
     transition: none;
   }
 }

@@ -17,10 +17,17 @@ import { comingSoonPlaceholderCount, products } from "@/data/profile";
 export default function ProductsSection() {
   return (
     <VStack gap={3}>
-      <Stack direction="horizontal" gap={2} vAlign="center">
-        <Heading level={2}>Products &amp; Services</Heading>
-        <Badge variant="neutral" label="Đang cập nhật" />
-      </Stack>
+      <VStack gap={0}>
+        <Text type="label" color="secondary" className="section-kicker">
+          Sản phẩm &amp; dịch vụ
+        </Text>
+        <Stack direction="horizontal" gap={2} vAlign="center">
+          <Heading level={2} className="section-head">
+            Products &amp; Services
+          </Heading>
+          <Badge variant="neutral" label="Đang cập nhật" />
+        </Stack>
+      </VStack>
       <EmptyState
         title="Đang cập nhật"
         description="Sản phẩm và dịch vụ cá nhân đang được chuẩn bị. Khu vực này sẽ cập nhật khi có sản phẩm hoàn thiện."
